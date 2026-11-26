@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>tududi calendar feed</title>
+  <link rel="stylesheet" href="{{.BasePath}}/static/style.css">
+  <link rel="icon" href="{{.BasePath}}/static/icon.svg" type="image/svg+xml">
+</head>
+<body data-base-path="{{.BasePath}}" data-public-url="{{.PublicURL}}" data-default-weeks="{{.DefaultWeeks}}">
+  <main class="card">
+    <header>
+      <img src="{{.BasePath}}/static/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>tududi calendar feed</h1>
+        <p class="lede">Subscribe to your unfinished tududi tasks with a due date in any calendar app.</p>
+      </div>
+    </header>
+
+    <form id="form" autocomplete="off" novalidate>
+      <label for="apiKey">tududi API key</label>
+      <div class="row">
+        <input id="apiKey" name="apiKey" type="password" placeholder="tt_…" spellcheck="false" autocapitalize="off" required>
+        <button type="button" id="toggleKey" class="ghost" aria-label="Show API key" title="Show / hide">Show</button>
+      </div>
+      <p class="hint">
+        Create one in <a href="{{.TududiURL}}" target="_blank" rel="noopener noreferrer">tududi</a> → Profile → API keys.
+        It is not stored anywhere: it is encrypted into the link below.
+      </p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="grid">
+        <div>
+          <label for="weeks">Weeks ahead</label>
+          <input id="weeks" name="weeks" type="number" min="1" max="{{.MaxWeeks}}" value="{{.DefaultWeeks}}" inputmode="numeric">
+        </div>
+        <div>
+          <label for="overdue">Overdue tasks</label>
+          <select id="overdue" name="overdue">
+            <option value="today" selected>Show on today</option>
+            <option value="hide">Hide</option>
+          </select>
+        </div>
+        <div class="wide">
+          <label for="name">Calendar name</label>
+          <input id="name" name="name" type="text" value="tududi" maxlength="100">
+        </div>
+      </div>
+    </form>
+
+    <section id="result" class="result" hidden>
+      <label for="url">Your feed URL</label>
+      <div class="row">
+        <input id="url" type="text" readonly spellcheck="false">
+        <button type="button" id="copy">Copy</button>
+      </div>
+      <div class="actions">
+        <a id="webcal" class="button ghost" href="#">Open in calendar app</a>
+      </div>
+      <p class="hint warn">
+        Anyone with this link can see these tasks (read-only). To disable it, revoke the API key in tududi.
+        Changing the options above updates the link; the key part stays the same.
+      </p>
+    </section>
+  </main>
+  <script src="{{.BasePath}}/static/app.js"></script>
+</body>
+</html>
